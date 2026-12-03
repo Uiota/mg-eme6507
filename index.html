@@ -26,10 +26,10 @@
 <body>
 <main>
   <h1>Michael Gibson, EME 6507</h1>
-  <p>This coursework is private. Enter the password from the Webcourses submission to view it.</p>
+  <p>This coursework is private. Enter the password from the Webcourses submission or my email to view it.</p>
   <form id="f">
     <label for="pw">Password</label>
-    <input id="pw" type="password" autocomplete="current-password" required autofocus>
+    <input id="pw" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required autofocus>
     <button id="go" type="submit">View site</button>
     <p id="msg" role="alert"></p>
   </form>
@@ -37,7 +37,7 @@
 </main>
 <script>
 (function () {
-  var CFG = {"salt": "8b073d4de659625f17687eaf29508335", "iter": 310000}, ROOT = "./";
+  var CFG = {"salt": "ecaafc26a0c2f42d7c6a880580bf6d3d", "iter": 310000}, ROOT = "./";
   var form = document.getElementById("f"), msg = document.getElementById("msg"), go = document.getElementById("go");
   function hex(h) { var a = new Uint8Array(h.length / 2); for (var i = 0; i < a.length; i++) a[i] = parseInt(h.substr(i * 2, 2), 16); return a; }
   function idb() { return new Promise(function (res, rej) { var r = indexedDB.open("eme-lock", 1);
@@ -48,7 +48,7 @@
   form.addEventListener("submit", async function (e) {
     e.preventDefault(); msg.textContent = ""; go.disabled = true; go.textContent = "Unlocking...";
     try {
-      var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(document.getElementById("pw").value), "PBKDF2", false, ["deriveKey"]);
+      var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(document.getElementById("pw").value.trim().toLowerCase()), "PBKDF2", false, ["deriveKey"]);
       var key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: hex(CFG.salt), iterations: CFG.iter, hash: "SHA-256" },
         base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
       var chk = new Uint8Array(await (await fetch(ROOT + "enc/check.bin", { cache: "no-cache" })).arrayBuffer());
