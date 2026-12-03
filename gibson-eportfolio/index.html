@@ -26,7 +26,7 @@
 <body>
 <main>
   <h1>Michael Gibson, EME 6507</h1>
-  <p>This coursework is private. Enter the password from the Webcourses submission or my email to view it.</p>
+  <p>This coursework is private to Dr. Hartshorne. <strong>Dr. Hartshorne: the password is your UCF email address.</strong></p>
   <form id="f">
     <label for="pw">Password</label>
     <input id="pw" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required autofocus>
@@ -37,7 +37,7 @@
 </main>
 <script>
 (function () {
-  var CFG = {"salt": "ecaafc26a0c2f42d7c6a880580bf6d3d", "iter": 310000}, ROOT = "../";
+  var CFG = {"salt": "95666400e22362e874dfc3938d16ccba", "iter": 310000}, ROOT = "../";
   var form = document.getElementById("f"), msg = document.getElementById("msg"), go = document.getElementById("go");
   function hex(h) { var a = new Uint8Array(h.length / 2); for (var i = 0; i < a.length; i++) a[i] = parseInt(h.substr(i * 2, 2), 16); return a; }
   function idb() { return new Promise(function (res, rej) { var r = indexedDB.open("eme-lock", 1);
